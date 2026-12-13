@@ -230,3 +230,21 @@ html .hero--triptych .hero-split h1 { font-size: clamp(36px, 4.2vw, 64px); margi
 .plan--featured .plan__list li::before { background: #7fe0d4; }
 .plan--featured .plan__tag { background: rgb(255 255 255 / .14); color: #fff; }
 .plan--featured .btn { background: #fff; color: var(--p-inv-bg, #0e423e); border-color: #fff; }
+
+/* Esquema de canales (tarjeta iCal) */
+.panel .hub { position: absolute; inset: 0; width: 100%; height: 100%; padding: 12px; box-sizing: border-box; }
+.hub__line { fill: none; stroke: rgb(18 122 113 / .35); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.hub__node { fill: #fff; stroke: rgb(24 24 27 / .1); }
+.hub__lbl { font: 600 14px var(--font-text); fill: #18181b; }
+.hub__core { fill: var(--p-inv-bg, #0e423e); }
+.hub__core-t { font: 600 16px var(--font-text); fill: #fff; }
+.hub__core-s { font: 400 12px var(--font-text); fill: rgb(255 255 255 / .75); }
+.hub__pulse { offset-rotate: 0deg; opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .hub__pulse { animation: hub-run 3s cubic-bezier(.4, 0, .2, 1) infinite; }
+  .hub__pulse--back { animation-name: hub-back; }
+  .card:hover .hub__pulse { animation-duration: 2.2s; }
+  @keyframes hub-run { 0% { offset-distance: 0%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
+  @keyframes hub-back { 0% { offset-distance: 100%; opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { offset-distance: 0%; opacity: 0; } }
+}
+@media (max-width: 639px) { #funciones .panel:has(.hub) { --p-h: 230px; } }

@@ -133,6 +133,45 @@ function Hero() {
   );
 }
 
+const CHANNELS = [
+  { name: "Airbnb", color: "#e0484e", y: 40, both: true },
+  { name: "Booking.com", color: "#003b95", y: 90 },
+  { name: "Vrbo", color: "#1d4e9e", y: 140 },
+  { name: "Directas", color: "#127a71", y: 190 },
+];
+
+/* Esquema de la tarjeta iCal: cada canal conectado al calendario de HostMaker.
+   Airbnb lleva un segundo pulso de vuelta porque su iCal funciona en los dos sentidos. */
+function ChannelHub() {
+  return (
+    <svg
+      className="hub"
+      viewBox="0 0 400 230"
+      role="img"
+      aria-label="Airbnb, Booking.com, Vrbo y las reservas directas entran en el calendario de HostMaker; Airbnb en los dos sentidos"
+    >
+      {CHANNELS.map((c, i) => {
+        const d = `M142 ${c.y} C 205 ${c.y}, 200 115, 262 115`;
+        return (
+          <g key={c.name}>
+            <path className="hub__line" d={d} />
+            <circle className="hub__pulse" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: `${i * 0.45}s` } as React.CSSProperties} />
+            {c.both && (
+              <circle className="hub__pulse hub__pulse--back" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: "1.2s" } as React.CSSProperties} />
+            )}
+            <rect className="hub__node" x="16" y={c.y - 17} width="126" height="34" rx="17" />
+            <circle cx="36" cy={c.y} r="5" fill={c.color} />
+            <text className="hub__lbl" x="48" y={c.y + 5}>{c.name}</text>
+          </g>
+        );
+      })}
+      <rect className="hub__core" x="262" y="80" width="122" height="70" rx="16" />
+      <text className="hub__core-t" x="323" y="111" textAnchor="middle">HostMaker</text>
+      <text className="hub__core-s" x="323" y="131" textAnchor="middle">Un calendario</text>
+    </svg>
+  );
+}
+
 function Registro() {
   return (
     <section className="section" id="registro" aria-labelledby="registro-h">
@@ -178,7 +217,7 @@ function Funciones() {
               <h3>Importa por iCal</h3>
               <p>Pega el enlace y listo.</p>
               <div className="panel">
-                <img className="frame__img" src="/img/propiedades.png" alt="Propiedades de la demo con la marca iCal conectado" loading="lazy" style={{ objectPosition: "78% 22%" }} />
+                <ChannelHub />
               </div>
             </article>
             <article className="card card--row card--open span-6" data-reveal>
