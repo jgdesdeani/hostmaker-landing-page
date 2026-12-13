@@ -8,6 +8,8 @@
  * Todas las imágenes son capturas reales de la app en modo demo (datos inventados de la demo).
  */
 import "./page.css";
+import Pricing from "@/components/Pricing";
+import Reveal from "@/components/Reveal";
 import { LOGIN_URL, MAIN_ACTION, PRIVACY_URL, SIGNUP_URL, TERMS_URL } from "@/lib/site";
 
 function Arrow() {
@@ -78,6 +80,11 @@ function Header() {
             </a>
           </div>
           <div className="nav__item">
+            <a className="nav__link" href="#precios">
+              Precios
+            </a>
+          </div>
+          <div className="nav__item nav__item--wide">
             <a className="nav__link" href="#preguntas">
               Preguntas
             </a>
@@ -166,15 +173,16 @@ function Registro() {
     <section className="section" id="registro" aria-labelledby="registro-h">
       <div className="wrap">
         <div className="grid">
-          <h2 id="registro-h" className="span-5">
+          <h2 id="registro-h" className="span-5" data-reveal>
             Check-in y check-out de cada huésped
           </h2>
-          <p className="span-6 start-7 t-lead">
+          <p className="span-6 start-7 t-lead" data-reveal>
             Pulsa una estancia y se abre su ficha: el huésped principal, sus acompañantes y el check-in o el check-out de
             cada uno, o de todos a la vez.
           </p>
         </div>
         <div
+          data-reveal
           className="ui app fill"
           role="img"
           aria-label="El registro de invitados de HostMaker con la estancia de Andrés Castillo abierta: dos personas dentro y una acompañante sin llegar"
@@ -196,21 +204,21 @@ function Funciones() {
     <section className="section g2" id="funciones" aria-labelledby="funciones-h">
       <div className="wrap">
         <div className="group">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="funciones-h">
               Reservas de todos los canales en un calendario.{" "}
               <span className="muted">Airbnb, Booking, Vrbo y directas.</span>
             </h2>
           </div>
           <div className="grid">
-            <article className="card card--row card--open span-6">
+            <article className="card card--row card--open span-6" data-reveal>
               <h3>Importa Airbnb y Booking por iCal</h3>
               <p>Pega el enlace del calendario en la propiedad. Con Airbnb funciona en los dos sentidos.</p>
               <div className="panel">
                 <img className="frame__img" src="/img/propiedades.png" alt="Propiedades de la demo con la marca iCal conectado" loading="lazy" style={{ objectPosition: "78% 22%" }} />
               </div>
             </article>
-            <article className="card card--row card--open span-6">
+            <article className="card card--row card--open span-6" data-reveal>
               <h3>Bloquea las fechas que se solapan</h3>
               <p>Una reserva que pisa a otra en el mismo apartamento no se guarda, ni desde la app ni desde un iCal.</p>
               <div className="panel">
@@ -233,14 +241,14 @@ function Funciones() {
           </div>
         </div>
         <div className="grid">
-          <article className="card card--row card--open span-6">
+          <article className="card card--row card--open span-6" data-reveal>
             <h3>Exporta las reservas para Excel</h3>
             <p>Filtra por canal, torre, propiedad o fechas y descarga un CSV que Excel abre con sus columnas.</p>
             <div className="panel">
               <img className="frame__img" src="/img/reservas.png" alt="La lista de reservas con filtros y el botón Exportar" loading="lazy" style={{ objectPosition: "100% 0" }} />
             </div>
           </article>
-          <article className="card card--row card--open span-6">
+          <article className="card card--row card--open span-6" data-reveal>
             <h3>Guarda los datos de cada huésped</h3>
             <p>Documento, foto, teléfono y correo del titular, y la lista de acompañantes con su propio check-in.</p>
             <div className="panel">
@@ -280,7 +288,7 @@ function Torres() {
     >
       <div className="wrap">
         <div className="grid">
-          <div className="span-5 stack-5">
+          <div className="span-5 stack-5" data-reveal>
             <h2 id="torres-h">La recepción de la torre registra las llegadas</h2>
             <p className="t-lead">
               Cada torre tiene un código. El dueño lo escribe en su apartamento y la administración del edificio aprueba
@@ -295,7 +303,7 @@ function Torres() {
               Ver los permisos por rol
             </a>
           </div>
-          <div className="frame frame--split frame--shot span-6 start-7">
+          <div className="frame frame--split frame--shot span-6 start-7" data-reveal>
             <img className="frame__img" src="/img/recepcion-invitados.png" alt="El registro de invitados que ve la recepción de Torre Amaranto" loading="lazy" style={{ objectPosition: "24% 0" }} />
           </div>
         </div>
@@ -318,12 +326,12 @@ function Permisos() {
   return (
     <section className="section" id="permisos" aria-labelledby="permisos-h" style={{ "--hm": 2 } as React.CSSProperties}>
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-reveal>
           <h2 id="permisos-h">
             Permisos por rol. <span className="muted">Se comprueban en el servidor y en la base de datos.</span>
           </h2>
         </div>
-        <table className="cmp">
+        <table className="cmp" data-reveal>
           <caption className="sr-only">Qué puede hacer cada rol en HostMaker</caption>
           <thead>
             <tr>
@@ -360,8 +368,25 @@ const PREGUNTAS: Array<[string, string]> = [
   ["¿Cada cuánto se sincroniza el iCal?", "Hoy la sincronización se lanza con el botón de cada propiedad. Las reservas importadas muestran su canal."],
   ["¿Lleva cobros o finanzas?", "No. HostMaker gestiona propiedades, reservas, llegadas y salidas; las finanzas quedan fuera por ahora."],
   ["¿Quién ve los datos de mis huéspedes?", "Tu equipo según su rol. Un propietario ve solo sus reservas y una torre solo los apartamentos que aprobó."],
-  ["¿Cuánto cuesta?", "Crear la cuenta es gratis. Entras con tu correo o con Google."],
+  ["¿Cuánto cuesta?", "Durante el acceso anticipado es gratis. Después, de 19 a 79 USD al mes según los alojamientos; avisaremos antes de cobrar."],
 ];
+
+function Precios() {
+  return (
+    <section className="section" id="precios" aria-labelledby="precios-h">
+      <div className="wrap">
+        <div className="section-head section-head--row" data-reveal>
+          <h2 id="precios-h">
+            Planes y precios. <span className="muted">Según cuántos alojamientos gestionas.</span>
+          </h2>
+          <p className="early">Acceso anticipado gratuito: avisaremos antes de empezar a cobrar.</p>
+        </div>
+        <Pricing />
+        <p className="plans__towers" data-reveal>La cuenta de la torre (administración y recepción del lobby) es gratis: pagan los dueños y las gestoras.</p>
+      </div>
+    </section>
+  );
+}
 
 function Preguntas() {
   return (
@@ -377,7 +402,7 @@ function Preguntas() {
           </div>
           <div className="faq span-6 start-7">
             {PREGUNTAS.map(([q, a]) => (
-              <div key={q} className="faq__item">
+              <div key={q} className="faq__item" data-reveal>
                 <h3>{q}</h3>
                 <p>{a}</p>
               </div>
@@ -395,7 +420,7 @@ function Footer() {
     <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="closing__cta close--type">
-          <div className="section-head">
+          <div className="section-head" data-reveal>
             <h2 id="close-h">Empieza con tu primera propiedad</h2>
             <p className="t-small muted">Crear la cuenta es gratis. Entras con tu correo o con Google.</p>
           </div>
@@ -462,9 +487,11 @@ export default function Home() {
         <Funciones />
         <Permisos />
         <Torres />
+        <Precios />
         <Preguntas />
       </main>
       <Footer />
+      <Reveal />
       {/* Barra fija del móvil (system.js la muestra cuando el botón del héroe ya no se ve) */}
       <nav className="actionbar" aria-label="Acción rápida">
         <a className="btn btn--primary" href={SIGNUP_URL}>
