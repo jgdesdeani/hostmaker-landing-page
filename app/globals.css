@@ -1,0 +1,14 @@
+/*
+ * Tailwind sin su reset (preflight) y con prefijo `tw:`: la base, la rejilla,
+ * los botones y el movimiento vienen del kit de diseño en /public/assets
+ * (system.css y compañía), cuyas clases (`grid`, `start-4`, `span-6`…)
+ * coinciden con nombres de utilidades de Tailwind. Con el prefijo, una
+ * utilidad se escribe `tw:mt-4` y nunca cambia una clase del kit.
+ */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme) prefix(tw);
+@import "tailwindcss/utilities.css" layer(utilities);
+@source not "../.taste-skill";
+@source not "../shots";
+@source not "../shots-src";
+@source not "../.playwright-cli";
