@@ -174,28 +174,24 @@ function ChannelHub() {
 
 function Registro() {
   return (
-    <section className="section" id="registro" aria-labelledby="registro-h">
+    <section className="section ap" id="registro" aria-labelledby="registro-h">
       <div className="wrap">
-        <div className="grid">
-          <h2 id="registro-h" className="span-5" data-reveal>
-            Check-in y check-out de cada huésped
+        <header className="ap-head" data-reveal>
+          <p className="ap-eyebrow">Registro de invitados</p>
+          <h2 id="registro-h">
+            Quién llegó.
+            <br />
+            Quién se fue.
           </h2>
-          <p className="span-6 start-7 t-lead" data-reveal>
-            Marca quién llegó y quién se fue, persona a persona.
-          </p>
-        </div>
-        <div
-          data-reveal
-          className="ui app fill"
-          role="img"
-          aria-label="El registro de invitados de HostMaker con la estancia de Andrés Castillo abierta: dos personas dentro y una acompañante sin llegar"
-        >
-          <div className="app__pane app__pane--list">
-            <img src="/img/invitados.png" alt="" style={{ objectPosition: "28% 0" }} />
-          </div>
-          <div className="app__pane app__pane--open">
-            <img src="/img/estancia-modal.png" alt="" style={{ objectPosition: "50% 0" }} />
-          </div>
+          <p className="ap-sub">Check-in y check-out de cada huésped, persona a persona.</p>
+        </header>
+        <div className="ap-bento ap-bento--registro">
+          <figure className="ap-tile ap-tile--shot" data-reveal>
+            <img src="/img/invitados.png" alt="El registro de invitados de HostMaker con las estancias del día" loading="lazy" />
+          </figure>
+          <figure className="ap-tile ap-tile--soft" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <img src="/img/estancia-modal.png" alt="La ficha de una estancia con el check-in de cada acompañante" loading="lazy" />
+          </figure>
         </div>
       </div>
     </section>
@@ -281,128 +277,80 @@ function Funciones() {
 
 function Torres() {
   return (
-    <section
-      className="section ground-surface"
-      id="torres"
-      aria-labelledby="torres-h"
-      data-moment="line-carries-colour"
-      data-moment-opts='{"from": "base"}'
-    >
+    <section className="section ap ap-dark" id="torres" aria-labelledby="torres-h">
       <div className="wrap">
-        <div className="grid">
-          <div className="span-5 stack-5" data-reveal>
-            <h2 id="torres-h">Tu torre hace el check-in</h2>
-            <p className="t-lead">
-              Vincula tu apartamento con el código de la torre. La recepción registra llegadas y salidas, sin tocar tus reservas.
-            </p>
-            <a className="link" href="#permisos">
-              Ver los permisos por rol
-            </a>
-          </div>
-          <div className="frame frame--split frame--shot span-6 start-7" data-reveal>
-            <img className="frame__img" src="/img/recepcion-invitados.png" alt="El registro de invitados que ve la recepción de Torre Amaranto" loading="lazy" style={{ objectPosition: "24% 0" }} />
-          </div>
-        </div>
+        <header className="ap-head" data-reveal>
+          <p className="ap-eyebrow">Para torres y edificios</p>
+          <h2 id="torres-h">Tu torre hace el check-in.</h2>
+          <p className="ap-sub">La recepción registra llegadas y salidas. Tus reservas siguen siendo tuyas.</p>
+        </header>
+        <figure className="ap-hero-shot" data-reveal>
+          <img src="/img/recepcion-invitados.png" alt="El registro de invitados que ve la recepción de una torre" loading="lazy" />
+        </figure>
+        <ul className="ap-facts">
+          <li data-reveal>
+            <b>Un código por torre</b>
+            <span>El dueño lo escribe en su apartamento.</span>
+          </li>
+          <li data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+            <b>El edificio aprueba</b>
+            <span>Nada se vincula sin su visto bueno.</span>
+          </li>
+          <li data-reveal style={{ "--i": 2 } as React.CSSProperties}>
+            <b>Gratis para torres</b>
+            <span>Pagan los dueños y las gestoras.</span>
+          </li>
+        </ul>
       </div>
     </section>
   );
 }
 
-const ROLES = ["Administrador", "Gestor", "Propietario", "Recepción de torre"] as const;
-const PERMISOS: Array<[string, string[]]> = [
-  ["Ver propiedades y reservas", ["Sí", "Sí", "Solo las suyas", "Solo de apartamentos aprobados"]],
-  ["Ver datos y foto del huésped", ["Sí", "Sí", "Solo de sus reservas", "Sí, en su torre"]],
-  ["Crear y editar reservas", ["Sí", "Sí", "No", "No"]],
-  ["Registrar llegadas y salidas", ["Sí", "Sí", "No", "Sí"]],
-  ["Vincular un apartamento a una torre", ["Sí", "Sí", "No", "No"]],
-  ["Invitar al equipo y cambiar roles", ["Sí", "No", "No", "No"]],
+const ROLES: Array<{ name: string; line: string; can: string[] }> = [
+  { name: "Administrador", line: "Todo, y gestiona el equipo.", can: ["Reservas y huéspedes", "Torres", "Invitar y cambiar roles"] },
+  { name: "Gestor", line: "El día a día de las reservas.", can: ["Crear y editar reservas", "Check-in y check-out", "Vincular torres"] },
+  { name: "Propietario", line: "Solo lo suyo.", can: ["Sus apartamentos", "Sus reservas y huéspedes"] },
+  { name: "Recepción", line: "Las llegadas de su torre.", can: ["Check-in y check-out", "Datos del huésped"] },
 ];
 
 function Permisos() {
   return (
-    <section className="section" id="permisos" aria-labelledby="permisos-h" style={{ "--hm": 2 } as React.CSSProperties}>
+    <section className="section ap" id="permisos" aria-labelledby="permisos-h">
       <div className="wrap">
-        <div className="section-head" data-reveal>
-          <h2 id="permisos-h">
-            Permisos por rol
-          </h2>
-        </div>
-        <table className="cmp" data-reveal>
-          <caption className="sr-only">Qué puede hacer cada rol en HostMaker</caption>
-          <thead>
-            <tr>
-              <th scope="col">
-                <span className="sr-only">Permiso</span>
-              </th>
-              {ROLES.map((role) => (
-                <th key={role} scope="col">
-                  {role}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {PERMISOS.map(([what, values]) => (
-              <tr key={what}>
-                <th scope="row">{what}</th>
-                {values.map((value, i) => (
-                  <td key={ROLES[i]} className={value === "No" ? "cmp__no" : undefined} data-role={ROLES[i]}>
-                    {value}
-                  </td>
+        <header className="ap-head" data-reveal>
+          <p className="ap-eyebrow">Roles y permisos</p>
+          <h2 id="permisos-h">Cada uno ve lo suyo.</h2>
+          <p className="ap-sub">Cuatro roles, comprobados en el servidor.</p>
+        </header>
+        <ul className="ap-roles">
+          {ROLES.map((r, i) => (
+            <li key={r.name} className="ap-role" data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <span className="ap-role__n" aria-hidden="true">0{i + 1}</span>
+              <h3>{r.name}</h3>
+              <p>{r.line}</p>
+              <ul>
+                {r.can.map((c) => (
+                  <li key={c}>{c}</li>
                 ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
-
-const PREGUNTAS: Array<[string, string]> = [
-  ["¿Cómo se sincroniza el iCal?", "Con un botón en cada propiedad."],
-  ["¿Lleva cobros o finanzas?", "No, por ahora no."],
-  ["¿Quién ve a mis huéspedes?", "Tu equipo, según su rol."],
-];
 
 function Precios() {
   return (
-    <section className="section" id="precios" aria-labelledby="precios-h">
+    <section className="section ap" id="precios" aria-labelledby="precios-h">
       <div className="wrap">
-        <div className="section-head section-head--row" data-reveal>
-          <h2 id="precios-h">
-            Planes y precios
-          </h2>
-          <p className="early">Gratis durante el acceso anticipado.</p>
-        </div>
+        <header className="ap-head" data-reveal>
+          <p className="ap-eyebrow">Precios</p>
+          <h2 id="precios-h">Elige tu plan.</h2>
+          <p className="ap-sub">Gratis durante el acceso anticipado.</p>
+        </header>
         <Pricing />
-        <p className="plans__towers" data-reveal>Las torres no pagan.</p>
-      </div>
-    </section>
-  );
-}
-
-function Preguntas() {
-  return (
-    <section className="section" id="preguntas" aria-labelledby="preguntas-h">
-      <div className="wrap">
-        <div className="grid">
-          <div className="span-5 stack-4">
-            <h2 id="preguntas-h">Preguntas frecuentes</h2>
-            
-            <a className="link" href="mailto:hola@hostmaker.example">
-              Escríbenos por correo
-            </a>
-          </div>
-          <div className="faq span-6 start-7">
-            {PREGUNTAS.map(([q, a]) => (
-              <div key={q} className="faq__item" data-reveal>
-                <h3>{q}</h3>
-                <p>{a}</p>
-              </div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );
@@ -413,12 +361,12 @@ function Footer() {
   return (
     <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
       <div className="wrap">
-        <div className="closing__cta close--type">
-          <div className="section-head" data-reveal>
-            <h2 id="close-h">Empieza con tu primera propiedad</h2>
-            <p className="t-small muted">Entra con tu correo o con Google.</p>
+        <div className="closing__cta ap-close">
+          <div data-reveal>
+            <h2 id="close-h">Empieza hoy.</h2>
+            <p className="ap-sub">Entra con tu correo o con Google.</p>
           </div>
-          <a className="btn btn--primary btn--xl btn--wide" href={SIGNUP_URL}>
+          <a className="btn btn--primary btn--xl" href={SIGNUP_URL} data-reveal>
             {MAIN_ACTION}
             <Arrow />
           </a>
