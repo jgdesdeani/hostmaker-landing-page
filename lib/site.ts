@@ -12,8 +12,8 @@ export const SITE_URL = "https://hostmaker.example";
 
 export const SIGNUP_URL = `${APP_URL}/registro`;
 export const LOGIN_URL = `${APP_URL}/login`;
-export const PRIVACY_URL = `${APP_URL}/legal/privacidad`;
-export const TERMS_URL = `${APP_URL}/legal/terminos`;
+export const PRIVACY_URL = "/privacidad";
+export const TERMS_URL = "/terminos";
 
 /** El botón principal: el mismo texto en la barra, el héroe y el cierre. */
 export const MAIN_ACTION = "Crear cuenta gratis";
