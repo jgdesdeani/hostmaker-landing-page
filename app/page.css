@@ -186,10 +186,12 @@ html .hero--triptych h1 { hyphens: manual; overflow-wrap: normal; word-break: no
 .hero-shot img { display: block; width: 100%; height: auto; max-height: var(--ly-hero-h, 70svh); object-fit: contain; object-position: 50% 0; border-radius: 16px; border: 1px solid rgb(24 24 27 / .08); box-shadow: 0 1px 2px rgb(0 0 0 / .08), 0 28px 60px -28px rgb(14 66 62 / .4); background: #fff; }
 
 /* Ninguna sección corta su contenido: crece si no cabe en la pantalla */
-html main > section { height: auto !important; min-height: calc(var(--h, 1) * 100svh); }
-@media (max-width: 639px) { html main > section { min-height: calc(var(--hm, var(--h, 1)) * 100svh); } }
+@media (min-width: 1280px) {
+  main > :is(section, .section):not(.hero) { height: auto; min-height: calc(var(--h, 1) * 100svh); display: flex; flex-direction: column; }
+  main > :is(section, .section):not(.hero) > .wrap { flex: 1 0 auto; height: auto; min-height: 0; }
+}
 /* El marco de la app nunca colapsa en pantallas bajas */
-html .app.ui.fill { min-height: 440px !important; flex: 1 0 auto !important; }
+html .app.ui.fill { min-height: 440px !important; flex: 1 0 0px !important; }
 @media (max-width: 1023px) { html .app.ui.fill { min-height: 560px !important; flex: 1 0 auto !important; } }
 @media (max-width: 639px) { html .app.ui.fill { min-height: 420px !important; flex: 1 0 auto !important; } }
 /* Hero en dos columnas: texto y botón | captura */
@@ -208,3 +210,23 @@ html .hero--triptych .hero-split h1 { font-size: clamp(36px, 4.2vw, 64px); margi
   #funciones .panel:has(.pc-form, .pc-guestcard) { height: auto !important; min-height: 0; padding: 16px; }
   #funciones .pc-form, #funciones .pc-guestcard { position: static; translate: none; width: 100%; }
 }
+
+#precios .billing { margin-top: var(--s-4); }
+#precios .plans { margin-top: var(--s-5); }
+
+/* Franja de canales bajo el botón del hero */
+.channels { list-style: none; margin: var(--s-2) 0 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; font-size: 14px; }
+.channels__lbl { color: var(--p-muted); margin-right: 2px; }
+.ch { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid rgb(24 24 27 / .1); font-weight: 600; letter-spacing: -0.01em; }
+.ch::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+.ch--airbnb { color: #e0484e; }
+.ch--booking { color: #003b95; }
+.ch--vrbo { color: #1d4e9e; }
+
+/* Plan destacado relleno con el color de la marca */
+.plan--featured { background: var(--p-inv-bg, #0e423e); color: #fff; border-color: transparent; box-shadow: 0 30px 60px -30px rgb(14 66 62 / .6); }
+.plan--featured .plan__scope, .plan--featured .plan__unit, .plan--featured .plan__note { color: rgb(255 255 255 / .75); }
+.plan--featured .plan__list { border-top-color: rgb(255 255 255 / .2); }
+.plan--featured .plan__list li::before { background: #7fe0d4; }
+.plan--featured .plan__tag { background: rgb(255 255 255 / .14); color: #fff; }
+.plan--featured .btn { background: #fff; color: var(--p-inv-bg, #0e423e); border-color: #fff; }

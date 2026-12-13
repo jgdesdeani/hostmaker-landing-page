@@ -22,10 +22,10 @@ const PLANS: Plan[] = [
     monthly: 19,
     scope: "1 alojamiento",
     features: [
-      "iCal con Airbnb, Booking y Vrbo",
-      "Bloqueo de fechas que se solapan",
-      "Registro de invitados con check-in por persona",
-      "Exportar reservas a CSV para Excel",
+      "iCal de todos los canales",
+      "Sin solapes",
+      "Check-in por persona",
+      "Exportar a Excel",
       "1 usuario",
     ],
   },
@@ -35,24 +35,24 @@ const PLANS: Plan[] = [
     scope: "Hasta 10 alojamientos",
     featured: true,
     features: [
-      "Todo lo del plan Anfitrión",
-      "Equipo de hasta 5 personas con roles",
-      "Acceso de propietarios a sus reservas",
-      "Vincular apartamentos a torres",
+      "Todo Anfitrión",
+      "Equipo de 5 con roles",
+      "Acceso de propietarios",
+      "Vincular a torres",
     ],
   },
   {
     name: "Gestora",
     monthly: 79,
     scope: "Alojamientos ilimitados",
-    features: ["Todo lo del plan Pro", "Equipo ilimitado", "Varias torres y varios propietarios"],
+    features: ["Todo Pro", "Equipo ilimitado"],
   },
 ];
 
 function priceLine(plan: Plan, yearly: boolean) {
-  if (!yearly) return { big: `$${plan.monthly}`, unit: "USD al mes", note: "Facturado cada mes" };
+  if (!yearly) return { big: `$${plan.monthly}`, unit: "USD al mes", note: "" };
   const year = plan.monthly * 10;
-  return { big: `$${(year / 12).toFixed(2)}`, unit: "USD al mes", note: `$${year} al año, 2 meses gratis` };
+  return { big: `$${(year / 12).toFixed(2)}`, unit: "USD al mes", note: `${year} al año` };
 }
 
 export default function Pricing() {
