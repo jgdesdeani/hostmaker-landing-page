@@ -112,56 +112,21 @@ function Hero() {
   return (
     <section className="hero hero--triptych" data-enter aria-labelledby="hero-h">
       <div className="wrap">
-        <div className="hero-text grid hero__grid">
-          <div className="span-3">
+        <div className="hero-text grid hero__grid hero-split">
+          <div className="span-5 hero-split__text">
             <h1 id="hero-h">Gestión de alquileres vacacionales</h1>
             <p className="hero__lead">
               Para anfitriones y la recepción de su torre: reservas de 4 canales (Airbnb, Booking, Vrbo y directas)
               sin solapes, y el check-in de cada huésped.
             </p>
-          </div>
-          <div
-            className="ly-collage span-6 start-4"
-            role="img"
-            aria-label="El panel de HostMaker con las entradas y salidas del año, la misma vista en el móvil y el panel de la recepción de una torre"
-          >
-            <div className="ly-collage__set is-on">
-              <div className="ly-piece" style={{ left: "4%", top: "5%", width: "92%", height: "47%" }}>
-                <img src="/img/panel.png" alt="" style={{ objectPosition: "100% 0" }} />
-              </div>
-              <div className="ly-piece" style={{ left: "60%", top: "56%", width: "36%", height: "40%" }}>
-                <img src="/img/panel-movil.png" alt="" style={{ objectPosition: "50% 0" }} />
-              </div>
-              <div className="ly-piece pc-stat" style={{ left: "4%", top: "56%", width: "52%" }}>
-                <span className="pc-lbl">Alojados ahora</span>
-                <strong>6</strong>
-                <span>1 entrada y 1 salida hoy</span>
-              </div>
-            </div>
-            <div className="ly-collage__set" aria-hidden="true">
-              <div className="ly-piece" style={{ left: "4%", top: "5%", width: "92%", height: "47%" }}>
-                <img src="/img/recepcion-panel.png" alt="" style={{ objectPosition: "100% 0" }} />
-              </div>
-              <div className="ly-piece pc-status" style={{ left: "4%", top: "56%", width: "52%" }}>
-                <span className="pc-lbl">Estatus de la estancia</span>
-                <span className="chip chip--in">Llegaron</span>
-                <span className="chip chip--part">Algunos llegaron</span>
-                <span className="chip chip--wait">Pendiente</span>
-                <span className="chip chip--out">Salieron</span>
-              </div>
-              <div className="ly-piece pc-guest" style={{ left: "60%", top: "56%", width: "36%" }}>
-                <b>Irene Gómez</b>
-                <span>Acompañante · Sin llegar</span>
-                <span className="pc-btn">Check-in</span>
-              </div>
-            </div>
-          </div>
-          <div className="span-3 start-10 hero__cta">
             <a className="btn btn--primary" href={SIGNUP_URL}>
               {MAIN_ACTION}
               <Arrow />
             </a>
           </div>
+          <figure className="hero-shot span-7 start-6">
+            <img src="/img/panel.png" alt="El panel de HostMaker con las entradas, salidas y huéspedes alojados" />
+          </figure>
         </div>
       </div>
     </section>
