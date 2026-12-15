@@ -70,11 +70,11 @@ export default function Pricing() {
         <span className="billing__thumb" aria-hidden="true" data-pos={yearly ? "2" : "1"} />
       </div>
 
-      <div className="grid plans">
+      <div className="plans">
         {PLANS.map((plan, i) => {
           const p = priceLine(plan, yearly);
           return (
-            <article key={plan.name} className={`plan span-4${plan.featured ? " plan--featured" : ""}`} data-reveal style={{ "--i": i } as React.CSSProperties}>
+            <article key={plan.name} className={`plan${plan.featured ? " plan--featured" : ""}`} data-reveal style={{ "--i": i } as React.CSSProperties}>
               <div className="plan__head">
                 <h3>{plan.name}</h3>
                 {plan.featured && <span className="plan__tag">El más elegido</span>}
@@ -92,7 +92,7 @@ export default function Pricing() {
                   <li key={f}>{f}</li>
                 ))}
               </ul>
-              <a className={`btn ${plan.featured ? "btn--primary" : "btn--secondary"}`} href={SIGNUP_URL}>
+              <a className={`hm-btn ${plan.featured ? "hm-btn--light" : "hm-btn--dark"}`} href={SIGNUP_URL}>
                 Empezar con {plan.name}
               </a>
             </article>
