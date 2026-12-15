@@ -345,3 +345,24 @@ button { font: inherit; color: inherit; }
   html.rv [data-reveal]:not(.is-in) { opacity: 0; transform: translate3d(0, 28px, 0); }
   html.rv [data-reveal] { transition: opacity 700ms var(--hm-ease), transform 900ms var(--hm-ease); transition-delay: calc(var(--i, 0) * 90ms); }
 }
+
+/* ---------- Página 404 (app/not-found.tsx) ---------- */
+.hm-404 { min-height: 100svh; display: flex; flex-direction: column; background:
+  radial-gradient(60% 50% at 15% 0%, rgb(167 236 223 / .55), transparent 70%),
+  radial-gradient(50% 45% at 90% 10%, rgb(95 214 194 / .28), transparent 70%),
+  linear-gradient(180deg, var(--hm-tint) 0%, #fff 72%); }
+.hm-404__bar { padding: 24px var(--hm-gut); display: flex; justify-content: center; }
+.hm-404__main { flex: 1; width: min(100% - 2 * var(--hm-gut), 720px); margin: 0 auto; padding: 24px 0 96px; display: grid; align-content: center; justify-items: center; text-align: center; gap: 20px; }
+.hm-404__code { font-size: clamp(96px, 20vw, 180px); line-height: .9; font-weight: 800; letter-spacing: -0.06em; color: var(--hm-forest); }
+.hm-404__code span { display: inline-block; color: var(--hm-mint-strong); }
+@media (prefers-reduced-motion: no-preference) {
+  .hm-404__code span { animation: hm-404-tilt 3.2s var(--hm-ease) infinite; transform-origin: 50% 85%; }
+  @keyframes hm-404-tilt { 0%, 60%, 100% { rotate: 0deg; } 70% { rotate: -9deg; } 80% { rotate: 6deg; } 90% { rotate: -3deg; } }
+}
+.hm-404 h1 { font-size: clamp(32px, 5vw, 52px); line-height: 1.12; letter-spacing: -0.04em; font-weight: 800; text-wrap: balance; }
+.hm-404__text { color: var(--hm-muted); font-size: 18px; max-width: 46ch; }
+.hm-404__links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 4px; margin-top: 8px; font-size: 15px; color: var(--hm-muted); }
+.hm-404__links span { margin-right: 6px; }
+.hm-404__links a { padding: 8px 12px; border-radius: 10px; font-weight: 600; color: var(--hm-forest); }
+.hm-404__links a:hover { background: var(--hm-soft); }
+@media (max-width: 559px) { .hm-404 .hm-hero__cta .hm-btn { flex: 1 1 100%; } }
