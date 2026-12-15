@@ -1,197 +1,98 @@
 /*
- * Landing de HostMaker (design-taste-frontend).
- * type: software · site-kind software
- * deal: hero triptych, nav nav-centre (nav-cards repartido de nuevo: HostMaker es un solo producto),
- *       close close-type, footer footer-dark, rhythm space, buttons solid, mark: el logo de la app
- * palette: la de la app (verde azulado #127a71 sobre #f6f7f7), vía start.mjs brand; fuente Plus Jakarta Sans (la de la app)
- * moments: line-carries-colour en #torres
- * Todas las imágenes son capturas reales de la app en modo demo (datos inventados de la demo).
+ * Landing de HostMaker.
+ * Lenguaje visual: barra flotante en tarjeta, héroe centrado con una palabra
+ * marcada, capturas reales con pestañas, antes/después, funciones por
+ * pestañas, pasos, sección oscura de torres, precios y un cierre en tarjeta.
+ * Paleta y fuente propias de HostMaker (verde azulado #127a71 / #0e423e,
+ * Plus Jakarta Sans). Las imágenes son capturas de la app en modo demo.
  */
 import "./page.css";
 import Pricing from "@/components/Pricing";
 import Reveal from "@/components/Reveal";
+import { BeforeAfter, FeatureTabs, HeroShowcase, NavBar, Steps } from "@/components/Interactive";
 import { LOGIN_URL, MAIN_ACTION, PRIVACY_URL, SIGNUP_URL, TERMS_URL } from "@/lib/site";
+
+const LINKS = [
+  { href: "#problema", label: "Por qué" },
+  { href: "#funciones", label: "Funciones" },
+  { href: "#torres", label: "Torres" },
+  { href: "#permisos", label: "Equipo" },
+  { href: "#precios", label: "Precios" },
+];
 
 function Arrow() {
   return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+    <svg className="hm-arrow" viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
-function Logo() {
-  return (
-    <a className="nav__logo" href="#top">
-      <img className="logo-img" src="/img/logo-120.png" alt="" width={28} height={28} />
-      HostMaker
-    </a>
-  );
-}
-
-function Header() {
-  return (
-    <header className="nav nav--centre">
-      <div className="wrap nav__bar">
-        <a className="skip-link" href="#top">
-          Saltar al contenido
-        </a>
-        <Logo />
-        <nav className="nav__links" aria-label="Principal">
-          <div className="nav__item">
-            <a className="nav__link" href="#registro">
-              Producto{" "}
-              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
-                <path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            <div className="nav__menu">
-              <div className="wrap grid">
-                <div className="menu-col span-3">
-                  <p className="t-label">Día a día</p>
-                  <a href="#registro">
-                    Registro de invitados<span>Check-in y check-out por persona</span>
-                  </a>
-                  <a href="#funciones">
-                    Reservas<span>Airbnb, Booking y Vrbo por iCal</span>
-                  </a>
-                </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">Cuentas</p>
-                  <a href="#torres">
-                    Torres<span>La recepción del lobby, conectada</span>
-                  </a>
-                  <a href="#permisos">
-                    Equipo y roles<span>Cada persona ve lo suyo</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href="#torres">
-              Torres
-            </a>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href="#permisos">
-              Permisos
-            </a>
-          </div>
-          <div className="nav__item">
-            <a className="nav__link" href="#precios">
-              Precios
-            </a>
-          </div>
-        </nav>
-        <div className="nav__actions">
-          <a className="nav__link" href={LOGIN_URL}>
-            Entrar
-          </a>
-          <a className="btn btn--primary" href={SIGNUP_URL}>
-            {MAIN_ACTION}
-          </a>
-        </div>
-        <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menú">
-          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-            <path d="M2 5h14M2 13h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-          </svg>
-        </button>
-      </div>
-    </header>
-  );
+function Eyebrow({ children }: { children: React.ReactNode }) {
+  return <p className="hm-eyebrow">{children}</p>;
 }
 
 function Hero() {
   return (
-    <section className="hero hero--triptych" data-enter aria-labelledby="hero-h">
-      <div className="wrap">
-        <div className="hero-text grid hero__grid hero-split">
-          <div className="span-5 hero-split__text">
-            <h1 id="hero-h">Gestión de alquileres vacacionales</h1>
-            <p className="hero__lead">
-              Reservas de Airbnb, Booking, Vrbo y directas en un calendario, sin solapes.
-            </p>
-            <a className="btn btn--primary" href={SIGNUP_URL}>
-              {MAIN_ACTION}
-              <Arrow />
-            </a>
-            <ul className="channels" aria-label="Canales compatibles">
-              <li className="channels__lbl">Funciona con</li>
-              <li className="ch ch--airbnb">Airbnb</li>
-              <li className="ch ch--booking">Booking.com</li>
-              <li className="ch ch--vrbo">Vrbo</li>
-            </ul>
-          </div>
-          <figure className="hero-shot span-7 start-6">
-            <img src="/img/panel.png" alt="El panel de HostMaker con las entradas, salidas y huéspedes alojados" />
-          </figure>
+    <section className="hm-hero" aria-labelledby="hero-h">
+      <div className="hm-wrap hm-hero__inner">
+        <a className="hm-badge" href="#torres">
+          <span>Nuevo</span>
+          Ahora con recepción de torres
+        </a>
+        <h1 id="hero-h">
+          Tus alquileres vacacionales,
+          <br />
+          <span className="hm-chans" aria-hidden="true">
+            <span className="hm-chan hm-chan--airbnb">A</span>
+            <span className="hm-chan hm-chan--booking">B</span>
+            <span className="hm-chan hm-chan--vrbo">V</span>
+          </span>{" "}
+          <mark className="hm-mark">en orden</mark> y sin solapes
+        </h1>
+        <p className="hm-hero__lead">
+          HostMaker junta las reservas de Airbnb, Booking, Vrbo y las directas en un solo calendario, y registra el
+          check-in y check-out de cada huésped.
+        </p>
+        <div className="hm-hero__cta">
+          <a className="hm-btn hm-btn--dark hm-btn--lg" href={SIGNUP_URL}>
+            {MAIN_ACTION}
+            <Arrow />
+          </a>
+          <a className="hm-btn hm-btn--ghost hm-btn--lg" href="#pasos">
+            Ver cómo funciona
+          </a>
         </div>
+        <ul className="hm-trust" aria-label="Ventajas">
+          <li>Gratis en acceso anticipado</li>
+          <li>Sin tarjeta</li>
+          <li>Funciona con Airbnb, Booking y Vrbo</li>
+        </ul>
+      </div>
+      <div className="hm-wrap hm-wrap--wide">
+        <HeroShowcase />
       </div>
     </section>
   );
 }
 
-const CHANNELS = [
-  { name: "Airbnb", color: "#e0484e", y: 40, both: true },
-  { name: "Booking.com", color: "#003b95", y: 90 },
-  { name: "Vrbo", color: "#1d4e9e", y: 140 },
-  { name: "Directas", color: "#127a71", y: 190 },
-];
-
-/* Esquema de la tarjeta iCal: cada canal conectado al calendario de HostMaker.
-   Airbnb lleva un segundo pulso de vuelta porque su iCal funciona en los dos sentidos. */
-function ChannelHub() {
+function Problema() {
   return (
-    <svg
-      className="hub"
-      viewBox="0 0 400 230"
-      role="img"
-      aria-label="Airbnb, Booking.com, Vrbo y las reservas directas entran en el calendario de HostMaker; Airbnb en los dos sentidos"
-    >
-      {CHANNELS.map((c, i) => {
-        const d = `M142 ${c.y} C 205 ${c.y}, 200 115, 262 115`;
-        return (
-          <g key={c.name}>
-            <path className="hub__line" d={d} />
-            <circle className="hub__pulse" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: `${i * 0.45}s` } as React.CSSProperties} />
-            {c.both && (
-              <circle className="hub__pulse hub__pulse--back" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: "1.2s" } as React.CSSProperties} />
-            )}
-            <rect className="hub__node" x="16" y={c.y - 17} width="126" height="34" rx="17" />
-            <circle cx="36" cy={c.y} r="5" fill={c.color} />
-            <text className="hub__lbl" x="48" y={c.y + 5}>{c.name}</text>
-          </g>
-        );
-      })}
-      <rect className="hub__core" x="262" y="80" width="122" height="70" rx="16" />
-      <text className="hub__core-t" x="323" y="111" textAnchor="middle">HostMaker</text>
-      <text className="hub__core-s" x="323" y="131" textAnchor="middle">Un calendario</text>
-    </svg>
-  );
-}
-
-function Registro() {
-  return (
-    <section className="section ap" id="registro" aria-labelledby="registro-h">
-      <div className="wrap">
-        <header className="ap-head" data-reveal>
-          <p className="ap-eyebrow">Registro de invitados</p>
-          <h2 id="registro-h">
-            Quién llegó.
-            <br />
-            Quién se fue.
+    <section className="hm-section" id="problema" aria-labelledby="problema-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>El problema y la diferencia</Eyebrow>
+          <h2 id="problema-h">
+            Llevar varios canales a mano <mark className="hm-mark">cansa</mark>. Con HostMaker,{" "}
+            <mark className="hm-mark">todo cuadra</mark>
           </h2>
-          <p className="ap-sub">Check-in y check-out de cada huésped, persona a persona.</p>
+          <p className="hm-sub">
+            Calendarios separados, huéspedes apuntados en cualquier sitio y una recepción que te llama a cada rato. Mira
+            la diferencia.
+          </p>
         </header>
-        <div className="ap-bento ap-bento--registro">
-          <figure className="ap-tile ap-tile--shot" data-reveal>
-            <img src="/img/invitados.png" alt="El registro de invitados de HostMaker con las estancias del día" loading="lazy" />
-          </figure>
-          <figure className="ap-tile ap-tile--soft" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-            <img src="/img/estancia-modal.png" alt="La ficha de una estancia con el check-in de cada acompañante" loading="lazy" />
-          </figure>
+        <div data-reveal>
+          <BeforeAfter />
         </div>
       </div>
     </section>
@@ -200,76 +101,80 @@ function Registro() {
 
 function Funciones() {
   return (
-    <section className="section g2" id="funciones" aria-labelledby="funciones-h">
-      <div className="wrap">
-        <div className="group">
-          <div className="section-head" data-reveal>
-            <h2 id="funciones-h">
-              Todos tus canales, un calendario
-            </h2>
-          </div>
-          <div className="grid">
-            <article className="card card--row card--open span-6" data-reveal>
-              <h3>Importa por iCal</h3>
-              <p>Pega el enlace y listo.</p>
-              <div className="panel">
-                <ChannelHub />
-              </div>
-            </article>
-            <article className="card card--row card--open span-6" data-reveal>
-              <h3>Sin reservas solapadas</h3>
-              <p>Si dos reservas chocan, no se guarda.</p>
-              <div className="panel">
-                <div className="pc-form" role="img" aria-label="Formulario de reserva con el aviso: las fechas se solapan con otra reserva confirmada">
-                  <div className="pc-form__head">Nueva reserva · Torre Norte, Apto. 4B</div>
-                  <div className="pc-form__row">
-                    <div className="pc-field">
-                      <span>Entrada</span>
-                      <b>14/12/2026</b>
-                    </div>
-                    <div className="pc-field">
-                      <span>Salida</span>
-                      <b>16/12/2026</b>
-                    </div>
-                  </div>
-                  <p className="pc-form__err">Las fechas se solapan con otra reserva confirmada</p>
-                </div>
-              </div>
-            </article>
-          </div>
+    <section className="hm-section hm-section--tint" id="funciones" aria-labelledby="funciones-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>La solución</Eyebrow>
+          <h2 id="funciones-h">
+            Una app que <mark className="hm-mark">ordena, registra y avisa</mark> por ti
+          </h2>
+          <p className="hm-sub">Elige una función y mira cómo trabaja.</p>
+        </header>
+        <div data-reveal>
+          <FeatureTabs />
         </div>
-        <div className="grid">
-          <article className="card card--row card--open span-6" data-reveal>
-            <h3>Exporta a Excel</h3>
-            <p>Filtra y descarga un CSV.</p>
-            <div className="panel">
-              <img className="frame__img" src="/img/reservas.png" alt="La lista de reservas con filtros y el botón Exportar" loading="lazy" style={{ objectPosition: "100% 0" }} />
-            </div>
-          </article>
-          <article className="card card--row card--open span-6" data-reveal>
-            <h3>Ficha de cada huésped</h3>
-            <p>Documento, foto y contacto.</p>
-            <div className="panel">
-              <div className="pc-guestcard" role="img" aria-label="Ficha de huésped con entrada, salida, noches, documento, teléfono y correo">
-                <div className="pc-guestcard__who">
-                  <span className="pc-avatar" aria-hidden="true">CH</span>
-                  <div>
-                    <b>Camila Herrera</b>
-                    <span>Huésped principal · Airbnb</span>
-                  </div>
-                </div>
-                <dl>
-                  <div><dt>Entrada</dt><dd>13/12/2026</dd></div>
-                  <div><dt>Salida</dt><dd>17/12/2026</dd></div>
-                  <div><dt>Noches</dt><dd>4 noches</dd></div>
-                  <div><dt>Huéspedes</dt><dd>2 llegaron</dd></div>
-                  <div><dt>Documento</dt><dd>Pasaporte</dd></div>
-                  <div><dt>Correo</dt><dd>camila@ejemplo.com</dd></div>
-                </dl>
-              </div>
-            </div>
-          </article>
+      </div>
+    </section>
+  );
+}
+
+function Pasos() {
+  return (
+    <section className="hm-section" id="pasos" aria-labelledby="pasos-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>Cómo empezar</Eyebrow>
+          <h2 id="pasos-h">
+            Lo pones en marcha en <mark className="hm-mark">cuatro pasos</mark>
+          </h2>
+          <p className="hm-sub">Sin instalar nada y sin cambiar cómo trabajas con tus canales.</p>
+        </header>
+        <div data-reveal>
+          <Steps />
         </div>
+        <div className="hm-center" data-reveal>
+          <a className="hm-btn hm-btn--dark hm-btn--lg" href={SIGNUP_URL}>
+            {MAIN_ACTION}
+            <Arrow />
+          </a>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ROLES: Array<{ name: string; line: string; can: string[] }> = [
+  { name: "Administrador", line: "Todo, y gestiona el equipo.", can: ["Reservas y huéspedes", "Torres", "Invitar y cambiar roles"] },
+  { name: "Gestor", line: "El día a día de las reservas.", can: ["Crear y editar reservas", "Check-in y check-out", "Vincular torres"] },
+  { name: "Propietario", line: "Solo lo suyo.", can: ["Sus apartamentos", "Sus reservas y huéspedes"] },
+  { name: "Recepción", line: "Las llegadas de su torre.", can: ["Check-in y check-out", "Datos del huésped"] },
+];
+
+function Permisos() {
+  return (
+    <section className="hm-section" id="permisos" aria-labelledby="permisos-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>Equipo y roles</Eyebrow>
+          <h2 id="permisos-h">
+            Cada persona ve <mark className="hm-mark">solo lo suyo</mark>
+          </h2>
+          <p className="hm-sub">Cuatro roles, comprobados en el servidor.</p>
+        </header>
+        <ul className="hm-roles">
+          {ROLES.map((r, i) => (
+            <li key={r.name} className="hm-role" data-reveal style={{ "--i": i } as React.CSSProperties}>
+              <span className="hm-role__n" aria-hidden="true">0{i + 1}</span>
+              <h3>{r.name}</h3>
+              <p>{r.line}</p>
+              <ul className="hm-checks hm-checks--sm">
+                {r.can.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -277,17 +182,19 @@ function Funciones() {
 
 function Torres() {
   return (
-    <section className="section ap ap-dark" id="torres" aria-labelledby="torres-h">
-      <div className="wrap">
-        <header className="ap-head" data-reveal>
-          <p className="ap-eyebrow">Para torres y edificios</p>
-          <h2 id="torres-h">Tu torre hace el check-in.</h2>
-          <p className="ap-sub">La recepción registra llegadas y salidas. Tus reservas siguen siendo tuyas.</p>
+    <section className="hm-section hm-section--dark" id="torres" aria-labelledby="torres-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>Para torres y edificios</Eyebrow>
+          <h2 id="torres-h">
+            Tu torre hace el <mark className="hm-mark">check-in</mark>
+          </h2>
+          <p className="hm-sub">La recepción registra llegadas y salidas. Tus reservas siguen siendo tuyas.</p>
         </header>
-        <figure className="ap-hero-shot" data-reveal>
-          <img src="/img/recepcion-invitados.png" alt="El registro de invitados que ve la recepción de una torre" loading="lazy" />
+        <figure className="hm-dark-shot" data-reveal>
+          <img src="/img/recepcion-invitados.png" alt="El registro de invitados que ve la recepción de una torre" loading="lazy" width={1440} height={900} />
         </figure>
-        <ul className="ap-facts">
+        <ul className="hm-facts">
           <li data-reveal>
             <b>Un código por torre</b>
             <span>El dueño lo escribe en su apartamento.</span>
@@ -306,49 +213,16 @@ function Torres() {
   );
 }
 
-const ROLES: Array<{ name: string; line: string; can: string[] }> = [
-  { name: "Administrador", line: "Todo, y gestiona el equipo.", can: ["Reservas y huéspedes", "Torres", "Invitar y cambiar roles"] },
-  { name: "Gestor", line: "El día a día de las reservas.", can: ["Crear y editar reservas", "Check-in y check-out", "Vincular torres"] },
-  { name: "Propietario", line: "Solo lo suyo.", can: ["Sus apartamentos", "Sus reservas y huéspedes"] },
-  { name: "Recepción", line: "Las llegadas de su torre.", can: ["Check-in y check-out", "Datos del huésped"] },
-];
-
-function Permisos() {
-  return (
-    <section className="section ap" id="permisos" aria-labelledby="permisos-h">
-      <div className="wrap">
-        <header className="ap-head" data-reveal>
-          <p className="ap-eyebrow">Roles y permisos</p>
-          <h2 id="permisos-h">Cada uno ve lo suyo.</h2>
-          <p className="ap-sub">Cuatro roles, comprobados en el servidor.</p>
-        </header>
-        <ul className="ap-roles">
-          {ROLES.map((r, i) => (
-            <li key={r.name} className="ap-role" data-reveal style={{ "--i": i } as React.CSSProperties}>
-              <span className="ap-role__n" aria-hidden="true">0{i + 1}</span>
-              <h3>{r.name}</h3>
-              <p>{r.line}</p>
-              <ul>
-                {r.can.map((c) => (
-                  <li key={c}>{c}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 function Precios() {
   return (
-    <section className="section ap" id="precios" aria-labelledby="precios-h">
-      <div className="wrap">
-        <header className="ap-head" data-reveal>
-          <p className="ap-eyebrow">Precios</p>
-          <h2 id="precios-h">Elige tu plan.</h2>
-          <p className="ap-sub">Gratis durante el acceso anticipado.</p>
+    <section className="hm-section hm-section--tint" id="precios" aria-labelledby="precios-h">
+      <div className="hm-wrap">
+        <header className="hm-head" data-reveal>
+          <Eyebrow>Precios</Eyebrow>
+          <h2 id="precios-h">
+            Un plan para <mark className="hm-mark">cada tamaño</mark>
+          </h2>
+          <p className="hm-sub">Gratis durante el acceso anticipado. Las torres no pagan.</p>
         </header>
         <Pricing />
       </div>
@@ -356,62 +230,76 @@ function Precios() {
   );
 }
 
-function Footer() {
-  const year = 2026;
+function Cierre() {
   return (
-    <footer className="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
-      <div className="wrap">
-        <div className="closing__cta ap-close">
-          <div data-reveal>
-            <h2 id="close-h">Empieza hoy.</h2>
-            <p className="ap-sub">Entra con tu correo o con Google.</p>
+    <section className="hm-section hm-section--close" aria-labelledby="close-h">
+      <div className="hm-wrap">
+        <div className="hm-close" data-reveal>
+          <h2 id="close-h">
+            Empieza hoy y deja de <mark className="hm-mark">cuadrar a mano</mark>
+          </h2>
+          <p>Entra con tu correo o con Google. En cinco minutos tienes tus canales conectados.</p>
+          <div className="hm-hero__cta">
+            <a className="hm-btn hm-btn--light hm-btn--lg" href={SIGNUP_URL}>
+              {MAIN_ACTION}
+              <Arrow />
+            </a>
+            <a className="hm-btn hm-btn--outline-light hm-btn--lg" href={LOGIN_URL}>
+              Ya tengo cuenta
+            </a>
           </div>
-          <a className="btn btn--primary btn--xl" href={SIGNUP_URL} data-reveal>
-            {MAIN_ACTION}
-            <Arrow />
-          </a>
         </div>
-        <div className="closing__links">
-          <div className="grid">
-            <div className="span-4 stack-4">
-              <Logo />
-              <p className="footer__lede">Reservas, llegadas y salidas de alquileres vacacionales.</p>
-            </div>
-            <div className="span-2 footer__col">
-              <h3>Producto</h3>
-              <ul>
-                <li><a href="#registro">Registro</a></li>
-                <li><a href="#funciones">Reservas</a></li>
-              </ul>
-            </div>
-            <div className="span-2 footer__col">
-              <h3>Torres</h3>
-              <ul>
-                <li><a href="#torres">Recepción</a></li>
-                <li><a href="#permisos">Permisos</a></li>
-              </ul>
-            </div>
-            <div className="span-2 footer__col">
-              <h3>Ayuda</h3>
-              <ul>
-                <li><a href="mailto:hola@hostmaker.example">Correo</a></li>
-              </ul>
-            </div>
-            <div className="span-2 footer__col">
-              <h3>Cuenta</h3>
-              <ul>
-                <li><a href={LOGIN_URL}>Entrar</a></li>
-              </ul>
-            </div>
+      </div>
+    </section>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="hm-footer" id="contact">
+      <div className="hm-wrap">
+        <div className="hm-footer__grid">
+          <div className="hm-footer__brand">
+            <a className="hm-logo hm-logo--light" href="#top">
+              <img src="/img/logo-120.png" alt="" width={30} height={30} />
+              HostMaker
+            </a>
+            <p>Reservas, llegadas y salidas de alquileres vacacionales, en un solo lugar.</p>
           </div>
-          <div className="footer__legal">
-            <span className="legal-links">
-              <span>&copy; {year} HostMaker</span>
-              <a href={PRIVACY_URL}>Privacidad</a>
-              <a href={TERMS_URL}>Términos</a>
-            </span>
-            <div className="socials" />
+          <div className="hm-footer__col">
+            <h3>Producto</h3>
+            <ul>
+              <li><a href="#funciones">Funciones</a></li>
+              <li><a href="#pasos">Cómo empezar</a></li>
+              <li><a href="#precios">Precios</a></li>
+            </ul>
           </div>
+          <div className="hm-footer__col">
+            <h3>Para quién</h3>
+            <ul>
+              <li><a href="#torres">Torres y edificios</a></li>
+              <li><a href="#permisos">Gestoras y equipos</a></li>
+            </ul>
+          </div>
+          <div className="hm-footer__col">
+            <h3>Cuenta</h3>
+            <ul>
+              <li><a href={LOGIN_URL}>Entrar</a></li>
+              <li><a href={SIGNUP_URL}>{MAIN_ACTION}</a></li>
+            </ul>
+          </div>
+          <div className="hm-footer__col">
+            <h3>Ayuda</h3>
+            <ul>
+              <li><a href="mailto:hola@hostmaker.example">hola@hostmaker.example</a></li>
+              <li><a href={PRIVACY_URL}>Privacidad</a></li>
+              <li><a href={TERMS_URL}>Términos</a></li>
+            </ul>
+          </div>
+        </div>
+        <div className="hm-footer__legal">
+          <span>&copy; 2026 HostMaker</span>
+          <span>Hecho para anfitriones, gestoras y torres</span>
         </div>
       </div>
     </footer>
@@ -421,23 +309,22 @@ function Footer() {
 export default function Home() {
   return (
     <>
-      <Header />
+      <a className="hm-skip" href="#hero-h">
+        Saltar al contenido
+      </a>
+      <NavBar links={LINKS} login={LOGIN_URL} signup={SIGNUP_URL} action={MAIN_ACTION} />
       <main id="top">
         <Hero />
-        <Registro />
+        <Problema />
         <Funciones />
+        <Pasos />
         <Permisos />
         <Torres />
         <Precios />
+        <Cierre />
       </main>
       <Footer />
       <Reveal />
-      {/* Barra fija del móvil (system.js la muestra cuando el botón del héroe ya no se ve) */}
-      <nav className="actionbar" aria-label="Acción rápida">
-        <a className="btn btn--primary" href={SIGNUP_URL}>
-          {MAIN_ACTION}
-        </a>
-      </nav>
     </>
   );
 }
