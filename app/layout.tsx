@@ -4,7 +4,7 @@ import "./globals.css";
 
 const TITLE = "HostMaker: gestión de alquileres vacacionales para anfitriones";
 const DESCRIPTION =
-  "Reservas de Airbnb, Booking y Vrbo en un calendario sin solapes, con check-in y check-out de cada huésped y la recepción de tu torre conectada.";
+  "Tus reservas de Airbnb en un calendario sin solapes, con check-in y check-out de cada huésped y la recepción de tu torre conectada.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

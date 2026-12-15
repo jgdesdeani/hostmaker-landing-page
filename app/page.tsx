@@ -45,14 +45,12 @@ function Hero() {
           <br />
           <span className="hm-chans" aria-hidden="true">
             <span className="hm-chan hm-chan--airbnb">A</span>
-            <span className="hm-chan hm-chan--booking">B</span>
-            <span className="hm-chan hm-chan--vrbo">V</span>
           </span>{" "}
           <mark className="hm-mark">en orden</mark> y sin solapes
         </h1>
         <p className="hm-hero__lead">
-          HostMaker junta las reservas de Airbnb, Booking, Vrbo y las directas en un solo calendario, y registra el
-          check-in y check-out de cada huésped.
+          HostMaker trae tus reservas de Airbnb a un calendario sin solapes y registra el check-in y check-out de cada
+          huésped.
         </p>
         <div className="hm-hero__cta">
           <a className="hm-btn hm-btn--dark hm-btn--lg" href={SIGNUP_URL}>
@@ -66,7 +64,7 @@ function Hero() {
         <ul className="hm-trust" aria-label="Ventajas">
           <li>Gratis en acceso anticipado</li>
           <li>Sin tarjeta</li>
-          <li>Funciona con Airbnb, Booking y Vrbo</li>
+          <li>Hecho para anfitriones de Airbnb</li>
         </ul>
       </div>
       <div className="hm-wrap hm-wrap--wide">
@@ -83,12 +81,12 @@ function Problema() {
         <header className="hm-head" data-reveal>
           <Eyebrow>El problema y la diferencia</Eyebrow>
           <h2 id="problema-h">
-            Llevar varios canales a mano <mark className="hm-mark">cansa</mark>. Con HostMaker,{" "}
+            Llevar tu Airbnb a mano <mark className="hm-mark">cansa</mark>. Con HostMaker,{" "}
             <mark className="hm-mark">todo cuadra</mark>
           </h2>
           <p className="hm-sub">
-            Calendarios separados, huéspedes apuntados en cualquier sitio y una recepción que te llama a cada rato. Mira
-            la diferencia.
+            Reservas en una app, huéspedes apuntados en cualquier sitio y una recepción que te llama a cada rato. Mira la
+            diferencia.
           </p>
         </header>
         <div data-reveal>
@@ -127,7 +125,7 @@ function Pasos() {
           <h2 id="pasos-h">
             Lo pones en marcha en <mark className="hm-mark">cuatro pasos</mark>
           </h2>
-          <p className="hm-sub">Sin instalar nada y sin cambiar cómo trabajas con tus canales.</p>
+          <p className="hm-sub">Sin instalar nada y sin cambiar cómo trabajas en Airbnb.</p>
         </header>
         <div data-reveal>
           <Steps />
@@ -238,7 +236,7 @@ function Cierre() {
           <h2 id="close-h">
             Empieza hoy y deja de <mark className="hm-mark">cuadrar a mano</mark>
           </h2>
-          <p>Entra con tu correo o con Google. En cinco minutos tienes tus canales conectados.</p>
+          <p>Entra con tu correo o con Google. En cinco minutos tienes tu calendario de Airbnb conectado.</p>
           <div className="hm-hero__cta">
             <a className="hm-btn hm-btn--light hm-btn--lg" href={SIGNUP_URL}>
               {MAIN_ACTION}

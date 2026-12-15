@@ -112,8 +112,6 @@ button { font: inherit; color: inherit; }
 .hm-chan { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: #fff; font: 800 .42em/1 var(--hm-font); letter-spacing: 0; flex: none; }
 .hm-mini .hm-chan, .hm-float .hm-chan { font-size: 13px; }
 .hm-chan--airbnb { background: #e0484e; }
-.hm-chan--booking { background: #003b95; }
-.hm-chan--vrbo { background: #1d4e9e; }
 
 /* Selector segmentado (pestañas) */
 .hm-seg { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: #fff; border: 1px solid var(--hm-line); box-shadow: 0 8px 20px -16px rgb(14 66 62 / .4); }
@@ -221,7 +219,9 @@ button { font: inherit; color: inherit; }
 .hub { width: 100%; max-width: 520px; height: auto; }
 .hub__line { fill: none; stroke: rgb(18 122 113 / .4); stroke-width: 1.5; stroke-dasharray: 4 5; }
 .hub__node { fill: #fff; stroke: rgb(11 21 19 / .1); }
-.hub__lbl { font: 600 14px var(--hm-font); fill: var(--hm-ink); }
+.hub__lbl { font: 700 16px var(--hm-font); fill: var(--hm-ink); }
+.hub__chip { font: 800 14px var(--hm-font); fill: #fff; }
+.hub__tag { font: 600 12px var(--hm-font); fill: var(--hm-forest); }
 .hub__core { fill: var(--hm-forest); }
 .hub__core-t { font: 700 16px var(--hm-font); fill: #fff; }
 .hub__core-s { font: 400 12px var(--hm-font); fill: rgb(255 255 255 / .75); }

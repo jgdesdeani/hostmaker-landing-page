@@ -22,7 +22,7 @@ const PLANS: Plan[] = [
     monthly: 19,
     scope: "1 alojamiento",
     features: [
-      "iCal de todos los canales",
+      "Calendario de Airbnb por iCal",
       "Sin solapes",
       "Check-in por persona",
       "Exportar a Excel",

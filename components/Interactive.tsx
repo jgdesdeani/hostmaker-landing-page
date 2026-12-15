@@ -12,7 +12,7 @@ import { useEffect, useState } from "react";
 const SHOTS = [
   { id: "panel", label: "Panel", src: "/img/panel.png", alt: "El panel de HostMaker con entradas, salidas y huéspedes alojados" },
   { id: "invitados", label: "Invitados", src: "/img/invitados.png", alt: "El registro de invitados con las estancias del día" },
-  { id: "reservas", label: "Reservas", src: "/img/reservas.png", alt: "La lista de reservas de todos los canales con filtros" },
+  { id: "reservas", label: "Reservas", src: "/img/reservas.png", alt: "La lista de reservas con filtros y el botón Exportar" },
   { id: "recepcion", label: "Recepción", src: "/img/recepcion-panel.png", alt: "El panel que ve la recepción de una torre" },
 ];
 
@@ -87,19 +87,19 @@ export function HeroShowcase() {
 const BEFORE_AFTER = {
   sin: {
     cards: [
-      { t: "Tres calendarios abiertos", d: "Airbnb, Booking y Vrbo, cada uno por su lado. Revisas a mano y rezas para que nada choque." },
+      { t: "Reservas por un lado, huéspedes por otro", d: "Las reservas viven en Airbnb y las llegadas en una libreta. Para cuadrar, revisas todo a mano." },
       { t: "Huéspedes en una libreta", d: "Quién llegó, con cuántos acompañantes y a qué hora: repartido entre mensajes, fotos y papeles." },
       { t: "La torre te llama", d: "La recepción no sabe quién entra hoy y te escribe a ti cada vez que llega alguien." },
     ],
     stats: [
-      { n: "3", l: "calendarios que revisar" },
+      { n: "2", l: "sitios donde apuntar lo mismo" },
       { n: "2", l: "reservas en la misma noche" },
       { n: "0", l: "registros de quién llegó" },
     ],
   },
   con: {
     cards: [
-      { t: "Un solo calendario", d: "Cada canal entra por iCal. Si dos reservas chocan, HostMaker no la guarda y te avisa." },
+      { t: "Tu Airbnb, conectado", d: "Pegas el enlace iCal de tu anuncio y sincronizas con un clic. Si dos reservas chocan, HostMaker no la guarda y te avisa." },
       { t: "Registro por persona", d: "Check-in y check-out de cada huésped y acompañante, con documento y contacto." },
       { t: "La recepción, conectada", d: "Tu torre ve las llegadas del día y hace el check-in. Tus reservas siguen siendo tuyas." },
     ],
@@ -147,43 +147,46 @@ export function BeforeAfter() {
 
 /* ---------------- La solución: funciones por pestañas ---------------- */
 
-const CHANNELS = [
-  { name: "Airbnb", color: "#e0484e", y: 40, both: true },
-  { name: "Booking.com", color: "#003b95", y: 90 },
-  { name: "Vrbo", color: "#1d4e9e", y: 140 },
-  { name: "Directas", color: "#127a71", y: 190 },
+/* Airbnb y HostMaker conectados por iCal en los dos sentidos:
+   arriba entran las reservas de Airbnb, abajo Airbnb lee las noches ocupadas. */
+const LINKS = [
+  { d: "M138 86 C 200 50, 220 50, 262 86", label: "Importa reservas", ly: 44, back: false },
+  { d: "M138 144 C 200 180, 220 180, 262 144", label: "Bloquea noches ocupadas", ly: 200, back: true },
 ];
 
 function ChannelHub() {
   return (
-    <svg className="hub" viewBox="0 0 400 230" role="img" aria-label="Airbnb, Booking.com, Vrbo y las reservas directas entran en el calendario de HostMaker">
-      {CHANNELS.map((c, i) => {
-        const d = `M142 ${c.y} C 205 ${c.y}, 200 115, 262 115`;
-        return (
-          <g key={c.name}>
-            <path className="hub__line" d={d} />
-            <circle className="hub__pulse" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: `${i * 0.45}s` } as React.CSSProperties} />
-            {c.both && <circle className="hub__pulse hub__pulse--back" r="4" fill={c.color} style={{ offsetPath: `path("${d}")`, animationDelay: "1.2s" } as React.CSSProperties} />}
-            <rect className="hub__node" x="16" y={c.y - 17} width="126" height="34" rx="17" />
-            <circle cx="36" cy={c.y} r="5" fill={c.color} />
-            <text className="hub__lbl" x="48" y={c.y + 5}>{c.name}</text>
-          </g>
-        );
-      })}
+    <svg className="hub" viewBox="0 0 400 230" role="img" aria-label="Airbnb y HostMaker conectados por iCal: las reservas de Airbnb entran en HostMaker y Airbnb bloquea las noches ya ocupadas">
+      {LINKS.map((l, i) => (
+        <g key={l.label}>
+          <path className="hub__line" d={l.d} />
+          <circle
+            className={`hub__pulse${l.back ? " hub__pulse--back" : ""}`}
+            r="4"
+            fill={l.back ? "#127a71" : "#e0484e"}
+            style={{ offsetPath: `path("${l.d}")`, animationDelay: `${i * 0.9}s` } as React.CSSProperties}
+          />
+          <text className="hub__tag" x="200" y={l.ly} textAnchor="middle">{l.label}</text>
+        </g>
+      ))}
+      <rect className="hub__node" x="18" y="80" width="120" height="70" rx="16" />
+      <circle cx="46" cy="115" r="14" fill="#e0484e" />
+      <text className="hub__chip" x="46" y="120" textAnchor="middle">A</text>
+      <text className="hub__lbl" x="68" y="120">Airbnb</text>
       <rect className="hub__core" x="262" y="80" width="122" height="70" rx="16" />
       <text className="hub__core-t" x="323" y="111" textAnchor="middle">HostMaker</text>
-      <text className="hub__core-s" x="323" y="131" textAnchor="middle">Un calendario</text>
+      <text className="hub__core-s" x="323" y="131" textAnchor="middle">Tu calendario</text>
     </svg>
   );
 }
 
 const FEATURES = [
   {
-    id: "canales",
-    label: "Canales",
-    title: "Todos tus canales en un calendario",
-    text: "Pega el enlace iCal de Airbnb, Booking y Vrbo, y suma tus reservas directas. HostMaker las junta y las mantiene al día.",
-    points: ["Importa por iCal, sin instalar nada", "Airbnb en los dos sentidos", "Reservas directas en el mismo sitio"],
+    id: "airbnb",
+    label: "Airbnb",
+    title: "Tu calendario de Airbnb, conectado",
+    text: "Pega el enlace iCal de tu anuncio y pulsa «Sincronizar calendario»: tus reservas de Airbnb entran en HostMaker. Y al revés, Airbnb lee tu calendario para no venderte noches ya ocupadas.",
+    points: ["Se conecta con un enlace, sin instalar nada", "Sincronizas con un clic", "Funciona en los dos sentidos"],
     visual: <ChannelHub />,
   },
   {
@@ -191,7 +194,7 @@ const FEATURES = [
     label: "Sin solapes",
     title: "Si dos reservas chocan, no se guarda",
     text: "Antes de guardar, HostMaker comprueba las fechas de ese alojamiento. Nada de dos huéspedes en la misma cama.",
-    points: ["Aviso al momento", "Comprobado en el servidor", "Vale para todos los canales"],
+    points: ["Aviso al momento", "Comprobado en el servidor", "También con tus reservas manuales"],
     visual: (
       <div className="pc-form" role="img" aria-label="Formulario de reserva con el aviso: las fechas se solapan con otra reserva confirmada">
         <div className="pc-form__head">Nueva reserva · Torre Norte, Apto. 4B</div>
@@ -230,8 +233,8 @@ const FEATURES = [
     id: "excel",
     label: "Exportar",
     title: "Tus datos, en Excel cuando quieras",
-    text: "Filtra por fechas, canal o alojamiento y descarga un CSV listo para tu contable o tu hoja de cálculo.",
-    points: ["Filtros por canal y fechas", "CSV compatible con Excel", "Sin límite de descargas"],
+    text: "Filtra por fechas o alojamiento y descarga un CSV listo para tu contable o tu hoja de cálculo.",
+    points: ["Filtros por fechas y alojamiento", "CSV compatible con Excel", "Sin límite de descargas"],
     visual: <img className="hm-feat__shot" src="/img/reservas.png" alt="La lista de reservas con filtros y el botón Exportar" loading="lazy" />,
   },
 ];
@@ -280,14 +283,14 @@ const STEPS = [
     ),
   },
   {
-    t: "Conecta tus canales",
-    d: "Pega el enlace iCal de cada anuncio. Tus reservas aparecen solas.",
+    t: "Conecta tu Airbnb",
+    d: "Pega el enlace iCal de tu anuncio y pulsa «Sincronizar». Tus reservas entran en HostMaker.",
     v: (
       <div className="hm-mini">
-        <p className="hm-mini__h">Calendarios conectados</p>
-        <div className="hm-mini__row"><span className="hm-chan hm-chan--airbnb">A</span>Airbnb<em>Al día</em></div>
-        <div className="hm-mini__row"><span className="hm-chan hm-chan--booking">B</span>Booking.com<em>Al día</em></div>
-        <div className="hm-mini__row"><span className="hm-chan hm-chan--vrbo">V</span>Vrbo<em>Al día</em></div>
+        <p className="hm-mini__h">Torre Norte · Apto. 4B</p>
+        <div className="hm-mini__row"><span className="hm-chan hm-chan--airbnb">A</span>Airbnb<em>iCal conectado</em></div>
+        <div className="hm-mini__btn">Sincronizar calendario</div>
+        <div className="hm-mini__alt">12 reservas importadas</div>
       </div>
     ),
   },

@@ -1,7 +1,7 @@
 # HostMaker · landing page
 
 Landing de [HostMaker](https://github.com/jgdesdeani), la app para gestionar alquileres vacacionales
-(reservas de Airbnb, Booking y Vrbo por iCal sin solapes, registro de invitados con check-in y
+(reservas de Airbnb por iCal sin solapes, registro de invitados con check-in y
 check-out por persona, torres con recepción y permisos por rol).
 
 **Stack:** Next.js 16 (export estático) + Tailwind 4 (con prefijo `tw:`) + el kit de diseño de
